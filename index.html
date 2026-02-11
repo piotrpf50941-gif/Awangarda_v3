@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="Muay Thai Awangarda – trening, obecność, wyniki, progres i eksport." />
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Awangarda">
+
+  <!-- iOS splash screens -->
+  <link rel="apple-touch-startup-image" href="splash-640x1136.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="splash-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)">
+  <link rel="apple-touch-startup-image" href="splash-1242x2208.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3)">
+  <link rel="apple-touch-startup-image" href="splash-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3)">
+  <link rel="apple-touch-startup-image" href="splash-1536x2048.png" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="splash-1668x2224.png" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="splash-1668x2388.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="splash-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)">
+
+  <link rel="stylesheet" href="style.css" />
+  <title>Muay Thai Awangarda</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo"><img src="icon-192.png" alt="Awangarda" /></div>
+      <div>
+        <div class="title">Muay Thai Awangarda</div>
+        <div class="subtitle">Grupy • Zawodnicy • Trening • Wyniki • Progres</div>
+      </div>
+    </div>
+    <div class="row" style="gap:8px">
+      <button id="trainerBtn" class="btn ghost">Tryb trenera: WYŁ</button>
+      <button id="installBtn" class="btn ghost" hidden>Zainstaluj</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="card">
+      <h2>Grupa</h2>
+      <div class="row">
+        <label class="grow">
+          Wybór grupy
+          <select id="groupSelect"></select>
+        </label>
+        <button class="btn" id="addGroupBtn">Dodaj</button>
+        <button class="btn ghost" id="editGroupBtn">Edytuj</button>
+        <button class="btn danger" id="deleteGroupBtn">Usuń</button>
+      </div>
+      <div class="hint">Domyślnie: Muay Thai Kids. Zmiana grupy filtruje listę zawodników i listę obecności.</div>
+    </section>
+
+    <section class="card">
+      <h2>Zawodnicy</h2>
+      <div class="row">
+        <input id="athleteSearch" class="grow" placeholder="Szukaj po ksywie..." />
+        <button class="btn" id="addAthleteBtn">Dodaj</button>
+      </div>
+      <div id="athleteListCards" class="cards"></div>
+      <div class="hint">Publicznie: ksywa + grupa. Prywatne dane są widoczne tylko w trybie trenera.</div>
+    </section>
+
+    <section class="card">
+      <h2>Trening / sparing</h2>
+      <div class="formGrid">
+        <label>
+          Data
+          <input id="sessionDate" type="date" />
+        </label>
+        <label>
+          Typ
+          <select id="sessionType">
+            <option>Trening</option>
+            <option>Sparing</option>
+          </select>
+        </label>
+        <label class="span2">
+          Grupa
+          <select id="sessionGroup"></select>
+        </label>
+      </div>
+      <div class="row">
+        <button class="btn" id="createSessionBtn">Utwórz / Otwórz listę obecności</button>
+        <button class="btn danger" id="deleteSessionBtn">Usuń dzisiejszą sesję (grupa)</button>
+      </div>
+
+      <h3>Lista obecności</h3>
+      <div id="attendanceBox" class="attendance"></div>
+      <div class="hint">Zaznacz obecnych na dziś. To ograniczy podpowiedzi w "Dodawanie wyniku".</div>
+    </section>
+
+    <section class="card">
+      <h2>Ćwiczenia</h2>
+      <div class="row">
+        <input id="newExercise" class="grow" placeholder="Dodaj ćwiczenie (np. pompki)" />
+        <button class="btn" id="addExercise">Dodaj</button>
+      </div>
+      <ul id="exerciseList" class="list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Dodawanie wyniku</h2>
+      <div class="formGrid">
+        <label>
+          Zawodnik
+          <select id="athleteSelect"></select>
+          <div class="small" id="athleteHint"></div>
+        </label>
+        <label>
+          Ćwiczenie
+          <select id="exerciseSelect"></select>
+        </label>
+        <label>
+          Data
+          <input id="dateInput" type="date" />
+        </label>
+        <label>
+          Wynik
+          <input id="valueInput" type="number" min="0" step="1" placeholder="np. 35" />
+        </label>
+        <label class="span2">
+          Notatka (opcjonalnie)
+          <input id="noteInput" placeholder="np. po sparingu, zmęczenie 7/10" />
+        </label>
+      </div>
+      <div class="row">
+        <button class="btn" id="saveEntry">Zapisz</button>
+      </div>
+      <div class="hint">Jeśli dziś jest trening/sparing i zaznaczona lista obecności – tu pokażą się tylko obecni.</div>
+    </section>
+
+    <section class="card">
+      <h2>Progres</h2>
+      <div class="row">
+        <label class="grow">
+          Filtr zawodnik
+          <select id="filterAthlete"></select>
+        </label>
+        <label class="grow">
+          Filtr ćwiczenie
+          <select id="filterExercise"></select>
+        </label>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="chartWrap">
+        <svg id="chart" viewBox="0 0 800 260" aria-label="Wykres progresu"></svg>
+      </div>
+
+      <h3>Historia wpisów</h3>
+      <div id="history" class="history"></div>
+    </section>
+
+    <section class="card">
+      <h2>Eksport</h2>
+      <div class="row">
+        <button class="btn" id="exportXlsxGroup">Pobierz XLSX (grupa)</button>
+        <button class="btn ghost" id="exportXlsxPerson">Pobierz XLSX (osoba z filtra)</button>
+        <button class="btn" id="exportPdfGroup">Pobierz PDF (grupa)</button>
+        <button class="btn ghost" id="exportPdfPerson">Pobierz PDF (osoba z filtra)</button>
+      </div>
+      <div class="hint">XLSX jest generowany jako plik otwierany w Excelu. PDF tworzy się z raportu (drukuj → zapisz jako PDF).</div>
+      <div id="exportStatus" class="small"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>Awangarda • PWA • v2</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
